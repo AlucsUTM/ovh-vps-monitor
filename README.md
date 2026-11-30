@@ -1,6 +1,6 @@
 # OVH VPS Monitor
 
-Controlla ogni 10 minuti se **VPS-2** e **VPS-3** (gamma 2027, Linux) sono disponibili nei datacenter OVHcloud di Germania, Francia e Italia e manda un messaggio su Telegram quando lo stato cambia.
+Controlla circa ogni minuto (5 controlli per ogni avvio, un avvio ogni 5 minuti) se **VPS-2** e **VPS-3** (gamma 2027, Linux) sono disponibili nei datacenter OVHcloud di Germania, Francia e Italia e manda un messaggio su Telegram quando lo stato cambia.
 
 Datacenter monitorati: Limburg (DE), Gravelines, Strasburgo, Roubaix (FR), Milano (IT).
 

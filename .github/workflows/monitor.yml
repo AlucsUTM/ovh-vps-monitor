@@ -2,7 +2,8 @@ name: Monitor OVH VPS
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # ogni 10 minuti (GitHub puo' ritardare di qualche minuto)
+    # GitHub permette al massimo un avvio ogni 5 minuti: ogni giro fa 5 controlli a 60 s di distanza
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       test:
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
 
@@ -40,7 +41,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python monitor.py
+        run: python monitor.py --loop 5 --interval 60
 
       - name: Salva stato se cambiato
         if: ${{ !inputs.test }}

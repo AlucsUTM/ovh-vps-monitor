@@ -10,6 +10,7 @@ Lo stato viene salvato in state.json, che il workflow committa nel repo.
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -87,6 +88,24 @@ def main():
         print("Messaggio di prova inviato.")
         return
 
+    # --loop N: esegue N controlli a distanza di --interval secondi (default 60)
+    loops, interval = 1, 60
+    if "--loop" in sys.argv:
+        loops = int(sys.argv[sys.argv.index("--loop") + 1])
+    if "--interval" in sys.argv:
+        interval = int(sys.argv[sys.argv.index("--interval") + 1])
+
+    for i in range(loops):
+        if i:
+            time.sleep(interval)
+        print(f"--- Controllo {i + 1}/{loops} ({time.strftime('%H:%M:%S', time.gmtime())} UTC)")
+        try:
+            run_once()
+        except Exception as e:  # noqa: BLE001  un errore non deve fermare i controlli successivi
+            print(f"Errore nel controllo: {e}")
+
+
+def run_once():
     previous = load_state()
     current, errors = check()
 
